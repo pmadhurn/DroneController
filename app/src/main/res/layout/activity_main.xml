@@ -93,57 +93,126 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- Telemetry Display -->
+    <!-- Enhanced Telemetry Display -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:background="#33000000"
+        android:orientation="horizontal"
+        android:background="#AA000000"
         android:padding="10dp"
         app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <TextView
-            android:id="@+id/connectionStatus"
-            android:layout_width="wrap_content"
+        <!-- Left Info Panel -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Status: Disconnected"
-            android:textColor="#FF0000"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="8dp" />
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingEnd="10dp">
 
-        <TextView
-            android:id="@+id/heightDisplay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Height: -- cm"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
+            <TextView
+                android:id="@+id/connectionStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Status: Disconnected"
+                android:textColor="#FF0000"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/pitchDisplay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Pitch: --°"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
+            <TextView
+                android:id="@+id/batteryDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Battery: --.--V"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:drawableStart="@drawable/ic_battery"
+                android:drawablePadding="4dp" />
 
-        <TextView
-            android:id="@+id/rollDisplay"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Roll: --°"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
+            <TextView
+                android:id="@+id/armedStatus"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="DISARMED"
+                android:textColor="#888888"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
-        <TextView
-            android:id="@+id/yawDisplay"
-            android:layout_width="wrap_content"
+        <!-- Center Info Panel -->
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Yaw: --°"
-            android:textColor="#FFFFFF"
-            android:textSize="16sp" />
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ALTITUDE"
+                android:textColor="#888888"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/heightDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="0.0 m"
+                android:textColor="#00FF00"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/gyroHeightDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Gyro: 0.0 m"
+                android:textColor="#888888"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Right Info Panel -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingStart="10dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="ORIENTATION"
+                android:textColor="#888888"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/pitchDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="P: 0.0°"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/rollDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="R: 0.0°"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/yawDisplay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Y: 0.0°"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+        </LinearLayout>
     </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
